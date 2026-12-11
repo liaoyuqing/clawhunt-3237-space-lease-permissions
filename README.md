@@ -21,6 +21,8 @@
 
 要求 Python 3.11（已在 3.11.16 上实测）。
 
+本服务只使用进程内 SQLite 内存库，不需要外部数据库、缓存、消息队列或其他服务，也不需要网络连接（除首次安装依赖外）。
+
     python -m venv .venv
     .venv/Scripts/activate        # Windows；Linux/macOS 用 source .venv/bin/activate
     python -m pip install -r requirements.txt
