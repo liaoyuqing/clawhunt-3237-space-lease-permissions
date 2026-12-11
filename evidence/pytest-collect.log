@@ -1,0 +1,140 @@
+tests/permissions/test_space_permissions.py::test_matrix_cell[ops_manager|GET /api/space/workstations]
+tests/permissions/test_space_permissions.py::test_matrix_cell[ops_manager|GET /api/space/workstations/{id}]
+tests/permissions/test_space_permissions.py::test_matrix_cell[ops_manager|PATCH /api/space/workstations/{id}]
+tests/permissions/test_space_permissions.py::test_matrix_cell[ops_manager|GET /api/space/leases]
+tests/permissions/test_space_permissions.py::test_matrix_cell[ops_manager|GET /api/space/leases/{id}]
+tests/permissions/test_space_permissions.py::test_matrix_cell[ops_manager|POST /api/space/leases]
+tests/permissions/test_space_permissions.py::test_matrix_cell[ops_manager|PATCH /api/space/leases/{id}]
+tests/permissions/test_space_permissions.py::test_matrix_cell[ops_manager|DELETE /api/space/leases/{id}]
+tests/permissions/test_space_permissions.py::test_matrix_cell[ops_manager|GET /api/space/occupancy]
+tests/permissions/test_space_permissions.py::test_matrix_cell[ops_manager|GET /api/space/units]
+tests/permissions/test_space_permissions.py::test_matrix_cell[ops_manager|PATCH /api/space/units/{id}]
+tests/permissions/test_space_permissions.py::test_matrix_cell[ops_manager|GET /api/space/leases/{id}/history]
+tests/permissions/test_space_permissions.py::test_matrix_cell[invest_manager|GET /api/space/workstations]
+tests/permissions/test_space_permissions.py::test_matrix_cell[invest_manager|GET /api/space/workstations/{id}]
+tests/permissions/test_space_permissions.py::test_matrix_cell[invest_manager|PATCH /api/space/workstations/{id}]
+tests/permissions/test_space_permissions.py::test_matrix_cell[invest_manager|GET /api/space/leases]
+tests/permissions/test_space_permissions.py::test_matrix_cell[invest_manager|GET /api/space/leases/{id}]
+tests/permissions/test_space_permissions.py::test_matrix_cell[invest_manager|POST /api/space/leases]
+tests/permissions/test_space_permissions.py::test_matrix_cell[invest_manager|PATCH /api/space/leases/{id}]
+tests/permissions/test_space_permissions.py::test_matrix_cell[invest_manager|DELETE /api/space/leases/{id}]
+tests/permissions/test_space_permissions.py::test_matrix_cell[invest_manager|GET /api/space/occupancy]
+tests/permissions/test_space_permissions.py::test_matrix_cell[invest_manager|GET /api/space/units]
+tests/permissions/test_space_permissions.py::test_matrix_cell[invest_manager|PATCH /api/space/units/{id}]
+tests/permissions/test_space_permissions.py::test_matrix_cell[invest_manager|GET /api/space/leases/{id}/history]
+tests/permissions/test_space_permissions.py::test_matrix_cell[invest_consultant|GET /api/space/workstations]
+tests/permissions/test_space_permissions.py::test_matrix_cell[invest_consultant|GET /api/space/workstations/{id}]
+tests/permissions/test_space_permissions.py::test_matrix_cell[invest_consultant|PATCH /api/space/workstations/{id}]
+tests/permissions/test_space_permissions.py::test_matrix_cell[invest_consultant|GET /api/space/leases]
+tests/permissions/test_space_permissions.py::test_matrix_cell[invest_consultant|GET /api/space/leases/{id}]
+tests/permissions/test_space_permissions.py::test_matrix_cell[invest_consultant|POST /api/space/leases]
+tests/permissions/test_space_permissions.py::test_matrix_cell[invest_consultant|PATCH /api/space/leases/{id}]
+tests/permissions/test_space_permissions.py::test_matrix_cell[invest_consultant|DELETE /api/space/leases/{id}]
+tests/permissions/test_space_permissions.py::test_matrix_cell[invest_consultant|GET /api/space/occupancy]
+tests/permissions/test_space_permissions.py::test_matrix_cell[invest_consultant|GET /api/space/units]
+tests/permissions/test_space_permissions.py::test_matrix_cell[invest_consultant|PATCH /api/space/units/{id}]
+tests/permissions/test_space_permissions.py::test_matrix_cell[invest_consultant|GET /api/space/leases/{id}/history]
+tests/permissions/test_space_permissions.py::test_matrix_cell[member_manager|GET /api/space/workstations]
+tests/permissions/test_space_permissions.py::test_matrix_cell[member_manager|GET /api/space/workstations/{id}]
+tests/permissions/test_space_permissions.py::test_matrix_cell[member_manager|PATCH /api/space/workstations/{id}]
+tests/permissions/test_space_permissions.py::test_matrix_cell[member_manager|GET /api/space/leases]
+tests/permissions/test_space_permissions.py::test_matrix_cell[member_manager|GET /api/space/leases/{id}]
+tests/permissions/test_space_permissions.py::test_matrix_cell[member_manager|POST /api/space/leases]
+tests/permissions/test_space_permissions.py::test_matrix_cell[member_manager|PATCH /api/space/leases/{id}]
+tests/permissions/test_space_permissions.py::test_matrix_cell[member_manager|DELETE /api/space/leases/{id}]
+tests/permissions/test_space_permissions.py::test_matrix_cell[member_manager|GET /api/space/occupancy]
+tests/permissions/test_space_permissions.py::test_matrix_cell[member_manager|GET /api/space/units]
+tests/permissions/test_space_permissions.py::test_matrix_cell[member_manager|PATCH /api/space/units/{id}]
+tests/permissions/test_space_permissions.py::test_matrix_cell[member_manager|GET /api/space/leases/{id}/history]
+tests/permissions/test_space_permissions.py::test_matrix_cell[receptionist|GET /api/space/workstations]
+tests/permissions/test_space_permissions.py::test_matrix_cell[receptionist|GET /api/space/workstations/{id}]
+tests/permissions/test_space_permissions.py::test_matrix_cell[receptionist|PATCH /api/space/workstations/{id}]
+tests/permissions/test_space_permissions.py::test_matrix_cell[receptionist|GET /api/space/leases]
+tests/permissions/test_space_permissions.py::test_matrix_cell[receptionist|GET /api/space/leases/{id}]
+tests/permissions/test_space_permissions.py::test_matrix_cell[receptionist|POST /api/space/leases]
+tests/permissions/test_space_permissions.py::test_matrix_cell[receptionist|PATCH /api/space/leases/{id}]
+tests/permissions/test_space_permissions.py::test_matrix_cell[receptionist|DELETE /api/space/leases/{id}]
+tests/permissions/test_space_permissions.py::test_matrix_cell[receptionist|GET /api/space/occupancy]
+tests/permissions/test_space_permissions.py::test_matrix_cell[receptionist|GET /api/space/units]
+tests/permissions/test_space_permissions.py::test_matrix_cell[receptionist|PATCH /api/space/units/{id}]
+tests/permissions/test_space_permissions.py::test_matrix_cell[receptionist|GET /api/space/leases/{id}/history]
+tests/permissions/test_space_permissions.py::test_matrix_cell[member_app|GET /api/space/workstations]
+tests/permissions/test_space_permissions.py::test_matrix_cell[member_app|GET /api/space/workstations/{id}]
+tests/permissions/test_space_permissions.py::test_matrix_cell[member_app|PATCH /api/space/workstations/{id}]
+tests/permissions/test_space_permissions.py::test_matrix_cell[member_app|GET /api/space/leases]
+tests/permissions/test_space_permissions.py::test_matrix_cell[member_app|GET /api/space/leases/{id}]
+tests/permissions/test_space_permissions.py::test_matrix_cell[member_app|POST /api/space/leases]
+tests/permissions/test_space_permissions.py::test_matrix_cell[member_app|PATCH /api/space/leases/{id}]
+tests/permissions/test_space_permissions.py::test_matrix_cell[member_app|DELETE /api/space/leases/{id}]
+tests/permissions/test_space_permissions.py::test_matrix_cell[member_app|GET /api/space/occupancy]
+tests/permissions/test_space_permissions.py::test_matrix_cell[member_app|GET /api/space/units]
+tests/permissions/test_space_permissions.py::test_matrix_cell[member_app|PATCH /api/space/units/{id}]
+tests/permissions/test_space_permissions.py::test_matrix_cell[member_app|GET /api/space/leases/{id}/history]
+tests/scope/test_auth_stub.py::test_health_is_open
+tests/scope/test_auth_stub.py::test_missing_token_is_401
+tests/scope/test_auth_stub.py::test_unknown_token_is_401
+tests/scope/test_auth_stub.py::test_error_helpers_are_machine_readable
+tests/scope/test_cross_site.py::test_cross_site_lease_detail_is_404
+tests/scope/test_cross_site.py::test_cross_site_workstation_detail_is_404
+tests/scope/test_cross_site.py::test_cross_site_update_is_404
+tests/scope/test_cross_site.py::test_cross_site_delete_is_404
+tests/scope/test_cross_site.py::test_cross_site_unit_update_is_404
+tests/scope/test_cross_site.py::test_existing_and_missing_ids_are_indistinguishable
+tests/scope/test_cross_site.py::test_lists_only_contain_own_site
+tests/scope/test_cross_site.py::test_unit_and_occupancy_lists_only_contain_own_site
+tests/scope/test_cross_site.py::test_site_header_mismatch_is_403
+tests/scope/test_cross_site.py::test_site_header_matching_session_is_allowed
+tests/scope/test_cross_site.py::test_site_b_staff_cannot_reach_site_a
+tests/scope/test_cross_site.py::test_cross_site_create_uses_foreign_company_or_workstation
+tests/scope/test_data_scope.py::test_consultant_lists_only_own_customer_leases
+tests/scope/test_data_scope.py::test_consultant_other_customer_lease_is_404
+tests/scope/test_data_scope.py::test_second_consultant_sees_only_own_customer
+tests/scope/test_data_scope.py::test_member_manager_lists_only_own_members
+tests/scope/test_data_scope.py::test_member_manager_other_member_lease_is_404
+tests/scope/test_data_scope.py::test_second_member_manager_sees_only_own_member
+tests/scope/test_data_scope.py::test_receptionist_cannot_read_leases
+tests/scope/test_data_scope.py::test_ops_manager_sees_whole_site
+tests/scope/test_data_scope.py::test_history_follows_lease_visibility
+tests/scope/test_data_scope.py::test_history_is_empty_for_new_lease
+tests/scope/test_matrix_complete.py::test_roles_are_exactly_six
+tests/scope/test_matrix_complete.py::test_endpoints_are_exactly_twelve
+tests/scope/test_matrix_complete.py::test_every_role_covers_every_endpoint
+tests/scope/test_matrix_complete.py::test_every_cell_has_a_known_expect
+tests/scope/test_matrix_complete.py::test_matrix_has_72_cells
+tests/scope/test_matrix_complete.py::test_documentation_matches_matrix
+tests/scope/test_member_app.py::test_member_app_is_forbidden[GET /api/space/workstations]
+tests/scope/test_member_app.py::test_member_app_is_forbidden[GET /api/space/workstations/{id}]
+tests/scope/test_member_app.py::test_member_app_is_forbidden[PATCH /api/space/workstations/{id}]
+tests/scope/test_member_app.py::test_member_app_is_forbidden[GET /api/space/leases]
+tests/scope/test_member_app.py::test_member_app_is_forbidden[GET /api/space/leases/{id}]
+tests/scope/test_member_app.py::test_member_app_is_forbidden[POST /api/space/leases]
+tests/scope/test_member_app.py::test_member_app_is_forbidden[PATCH /api/space/leases/{id}]
+tests/scope/test_member_app.py::test_member_app_is_forbidden[DELETE /api/space/leases/{id}]
+tests/scope/test_member_app.py::test_member_app_is_forbidden[GET /api/space/occupancy]
+tests/scope/test_member_app.py::test_member_app_is_forbidden[GET /api/space/units]
+tests/scope/test_member_app.py::test_member_app_is_forbidden[PATCH /api/space/units/{id}]
+tests/scope/test_member_app.py::test_member_app_is_forbidden[GET /api/space/leases/{id}/history]
+tests/scope/test_member_app.py::test_member_app_site_header_does_not_change_result
+tests/scope/test_write_permissions.py::test_consultant_cannot_write_leases
+tests/scope/test_write_permissions.py::test_consultant_cannot_update_space
+tests/scope/test_write_permissions.py::test_receptionist_cannot_update_workstation
+tests/scope/test_write_permissions.py::test_member_manager_cannot_create_lease
+tests/scope/test_write_permissions.py::test_ops_manager_can_create_lease
+tests/scope/test_write_permissions.py::test_create_lease_rejects_body_site_id
+tests/scope/test_write_permissions.py::test_create_lease_rejects_foreign_company
+tests/scope/test_write_permissions.py::test_create_lease_rejects_occupied_workstation
+tests/scope/test_write_permissions.py::test_create_lease_rejects_bad_date_range
+tests/scope/test_write_permissions.py::test_empty_patch_body_is_rejected
+tests/scope/test_write_permissions.py::test_patch_lease_updates_rent_and_history
+tests/scope/test_write_permissions.py::test_patch_lease_rejects_end_before_start
+tests/scope/test_write_permissions.py::test_soft_delete_hides_lease
+tests/scope/test_write_permissions.py::test_workstation_update_by_ops_manager
+tests/scope/test_write_permissions.py::test_unit_update_by_ops_manager
+
+============================== warnings summary ===============================
+.venv\Lib\site-packages\fastapi\testclient.py:1
+  E:\AI接单\Clawhunt-2\delivery\work\3237\app\.venv\Lib\site-packages\fastapi\testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+132 tests collected in 3.32s

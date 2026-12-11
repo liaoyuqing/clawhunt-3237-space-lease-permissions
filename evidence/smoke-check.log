@@ -1,0 +1,12 @@
+E:\AI接单\Clawhunt-2\delivery\work\3237\app\.venv\Lib\site-packages\fastapi\testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+  from starlette.testclient import TestClient as TestClient  # noqa
+{"check": "health is public", "method": "GET", "path": "/health", "status": 200, "expect": 200, "code": null, "ok": true}
+{"check": "ops_manager lists site A workstations", "method": "GET", "path": "/api/space/workstations", "status": 200, "expect": 200, "code": null, "ok": true}
+{"check": "consultant lists own-company leases", "method": "GET", "path": "/api/space/leases", "status": 200, "expect": 200, "code": null, "ok": true}
+{"check": "consultant cannot see another company lease", "method": "GET", "path": "/api/space/leases/9993a0d8-9adf-5db3-86ec-d82031fcc029", "status": 404, "expect": 404, "code": "NOT_FOUND", "ok": true}
+{"check": "member_app is blocked before any lookup", "method": "GET", "path": "/api/space/workstations", "status": 403, "expect": 403, "code": "BACKEND_ONLY", "ok": true}
+{"check": "receptionist cannot create a lease", "method": "POST", "path": "/api/space/leases", "status": 403, "expect": 403, "code": "FORBIDDEN", "ok": true}
+{"check": "site B manager cannot read site A lease", "method": "GET", "path": "/api/space/leases/05d8b3c6-8eb3-5ae4-b4e5-5fa161840b7c", "status": 404, "expect": 404, "code": "NOT_FOUND", "ok": true}
+{"check": "receptionist reads occupancy summary", "method": "GET", "path": "/api/space/occupancy", "status": 200, "expect": 200, "code": null, "ok": true}
+{"check": "member_manager reads own member leases", "method": "GET", "path": "/api/space/leases", "status": 200, "expect": 200, "code": null, "ok": true}
+{"failures": 0, "total": 9}

@@ -1,0 +1,247 @@
+# 空间与租约权限矩阵（虚构演示数据）
+# 单元格 expect 取 200 / 403 / 404 / empty 之一：
+#   200   允许并返回数据
+#   empty 允许，但 items 为空数组
+#   403   角色无该操作权限，统一 FORBIDDEN 或 BACKEND_ONLY
+#   404   角色有该操作权限，但数据不在其范围内，统一 NOT_FOUND
+meta:
+  title: 空间与租约权限矩阵
+  version: 1
+  organization: 演示会员空间平台（全部为虚构会所、企业与员工）
+  site: 会所 A（云栖会所，演示）
+roles:
+  ops_manager:
+    label: "运营主管"
+    space_scope: "本会所全部房态、单元与占用统计"
+    lease_scope: "本会所全部租约"
+    write_scope: "本会所房态、单元与租约（新增、变更、软删除）"
+    cross_site: "详情 404；列表仅本会所"
+    endpoints:
+      "GET /api/space/workstations":
+        expect: 200
+      "GET /api/space/workstations/{id}":
+        expect: 200
+      "PATCH /api/space/workstations/{id}":
+        expect: 200
+      "GET /api/space/leases":
+        expect: 200
+      "GET /api/space/leases/{id}":
+        expect: 200
+      "POST /api/space/leases":
+        expect: 200
+      "PATCH /api/space/leases/{id}":
+        expect: 200
+      "DELETE /api/space/leases/{id}":
+        expect: 200
+      "GET /api/space/occupancy":
+        expect: 200
+      "GET /api/space/units":
+        expect: 200
+      "PATCH /api/space/units/{id}":
+        expect: 200
+      "GET /api/space/leases/{id}/history":
+        expect: empty
+  invest_manager:
+    label: "招商负责人"
+    space_scope: "本会所全部房态、单元与占用统计"
+    lease_scope: "本会所全部租约"
+    write_scope: "本会所房态、单元与租约（新增、变更、软删除）"
+    cross_site: "详情 404；列表仅本会所"
+    endpoints:
+      "GET /api/space/workstations":
+        expect: 200
+      "GET /api/space/workstations/{id}":
+        expect: 200
+      "PATCH /api/space/workstations/{id}":
+        expect: 200
+      "GET /api/space/leases":
+        expect: 200
+      "GET /api/space/leases/{id}":
+        expect: 200
+      "POST /api/space/leases":
+        expect: 200
+      "PATCH /api/space/leases/{id}":
+        expect: 200
+      "DELETE /api/space/leases/{id}":
+        expect: 200
+      "GET /api/space/occupancy":
+        expect: 200
+      "GET /api/space/units":
+        expect: 200
+      "PATCH /api/space/units/{id}":
+        expect: 200
+      "GET /api/space/leases/{id}/history":
+        expect: empty
+  invest_consultant:
+    label: "招商顾问"
+    space_scope: "本会所房态、单元与占用统计"
+    lease_scope: "仅本人负责客户（owner_consultant_id 等于本人）的租约"
+    write_scope: "无（写接口 403）"
+    cross_site: "详情 404；列表仅本人客户"
+    endpoints:
+      "GET /api/space/workstations":
+        expect: 200
+      "GET /api/space/workstations/{id}":
+        expect: 200
+      "PATCH /api/space/workstations/{id}":
+        expect: 403
+      "GET /api/space/leases":
+        expect: 200
+      "GET /api/space/leases/{id}":
+        expect: 200
+      "POST /api/space/leases":
+        expect: 403
+      "PATCH /api/space/leases/{id}":
+        expect: 403
+      "DELETE /api/space/leases/{id}":
+        expect: 403
+      "GET /api/space/occupancy":
+        expect: 200
+      "GET /api/space/units":
+        expect: 200
+      "PATCH /api/space/units/{id}":
+        expect: 403
+      "GET /api/space/leases/{id}/history":
+        expect: empty
+  member_manager:
+    label: "会员经理"
+    space_scope: "无（房态接口 403）"
+    lease_scope: "仅本人负责会员（member_manager_id 等于本人）的租约"
+    write_scope: "无（写接口 403）"
+    cross_site: "详情 404；列表仅本人会员"
+    endpoints:
+      "GET /api/space/workstations":
+        expect: 403
+      "GET /api/space/workstations/{id}":
+        expect: 403
+      "PATCH /api/space/workstations/{id}":
+        expect: 403
+      "GET /api/space/leases":
+        expect: 200
+      "GET /api/space/leases/{id}":
+        expect: 200
+      "POST /api/space/leases":
+        expect: 403
+      "PATCH /api/space/leases/{id}":
+        expect: 403
+      "DELETE /api/space/leases/{id}":
+        expect: 403
+      "GET /api/space/occupancy":
+        expect: 403
+      "GET /api/space/units":
+        expect: 403
+      "PATCH /api/space/units/{id}":
+        expect: 403
+      "GET /api/space/leases/{id}/history":
+        expect: empty
+  receptionist:
+    label: "前台"
+    space_scope: "本会所房态、单元与占用统计"
+    lease_scope: "无（租约接口 403）"
+    write_scope: "无（写接口 403）"
+    cross_site: "详情 404；列表仅本会所"
+    endpoints:
+      "GET /api/space/workstations":
+        expect: 200
+      "GET /api/space/workstations/{id}":
+        expect: 200
+      "PATCH /api/space/workstations/{id}":
+        expect: 403
+      "GET /api/space/leases":
+        expect: 403
+      "GET /api/space/leases/{id}":
+        expect: 403
+      "POST /api/space/leases":
+        expect: 403
+      "PATCH /api/space/leases/{id}":
+        expect: 403
+      "DELETE /api/space/leases/{id}":
+        expect: 403
+      "GET /api/space/occupancy":
+        expect: 200
+      "GET /api/space/units":
+        expect: 200
+      "PATCH /api/space/units/{id}":
+        expect: 403
+      "GET /api/space/leases/{id}/history":
+        expect: 403
+  member_app:
+    label: "会员端"
+    space_scope: "无（后台接口统一 403 BACKEND_ONLY）"
+    lease_scope: "无（后台接口统一 403 BACKEND_ONLY）"
+    write_scope: "无"
+    cross_site: "不适用（会员端统一 403）"
+    endpoints:
+      "GET /api/space/workstations":
+        expect: 403
+      "GET /api/space/workstations/{id}":
+        expect: 403
+      "PATCH /api/space/workstations/{id}":
+        expect: 403
+      "GET /api/space/leases":
+        expect: 403
+      "GET /api/space/leases/{id}":
+        expect: 403
+      "POST /api/space/leases":
+        expect: 403
+      "PATCH /api/space/leases/{id}":
+        expect: 403
+      "DELETE /api/space/leases/{id}":
+        expect: 403
+      "GET /api/space/occupancy":
+        expect: 403
+      "GET /api/space/units":
+        expect: 403
+      "PATCH /api/space/units/{id}":
+        expect: 403
+      "GET /api/space/leases/{id}/history":
+        expect: 403
+endpoints:
+  "GET /api/space/workstations":
+    label: "房态列表"
+    summary: "列出本会所工位房态"
+    scope: "仅本会所"
+  "GET /api/space/workstations/{id}":
+    label: "房态详情"
+    summary: "按 id 读取工位房态"
+    scope: "仅本会所；跨所 404"
+  "PATCH /api/space/workstations/{id}":
+    label: "房态更新"
+    summary: "更新工位状态与容量"
+    scope: "仅本会所；跨所 404"
+  "GET /api/space/leases":
+    label: "租约列表"
+    summary: "列出当前角色可见的租约"
+    scope: "按角色行级过滤"
+  "GET /api/space/leases/{id}":
+    label: "租约详情"
+    summary: "按 id 读取租约"
+    scope: "按角色行级过滤；跨所 404"
+  "POST /api/space/leases":
+    label: "新建租约"
+    summary: "为客户与工位创建租约"
+    scope: "仅本会所客户与工位"
+  "PATCH /api/space/leases/{id}":
+    label: "变更租约"
+    summary: "修改状态、租金或结束日期"
+    scope: "仅本会所；跨所 404"
+  "DELETE /api/space/leases/{id}":
+    label: "软删除租约"
+    summary: "soft delete 租约并记历史"
+    scope: "仅本会所；跨所 404"
+  "GET /api/space/occupancy":
+    label: "占用统计"
+    summary: "按房态状态聚合数量"
+    scope: "仅本会所"
+  "GET /api/space/units":
+    label: "单元列表"
+    summary: "列出本会所空间单元"
+    scope: "仅本会所"
+  "PATCH /api/space/units/{id}":
+    label: "单元更新"
+    summary: "更新单元名称与状态"
+    scope: "仅本会所；跨所 404"
+  "GET /api/space/leases/{id}/history":
+    label: "租约历史"
+    summary: "读取租约变更历史"
+    scope: "随租约可见性"
