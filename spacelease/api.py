@@ -82,6 +82,15 @@ class WorkstationUpdate(BaseModel):
         return self
 
 
+class WorkstationCreate(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    unit_id: str
+    code: str = Field(min_length=1, max_length=20)
+    status: WorkstationStatus = "available"
+    capacity: int = Field(default=1, ge=0)
+
+
 class UnitUpdate(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
@@ -218,6 +227,36 @@ def get_workstation(
 ) -> dict[str, Any]:
     require_capability(principal, SPACE_READ)
     return _workstation(_find_workstation(session, principal, workstation_id))
+
+
+@router.post("/workstations")
+def create_workstation(
+    payload: WorkstationCreate, principal: PrincipalDep, session: SessionDep
+) -> dict[str, Any]:
+    require_capability(principal, SPACE_WRITE)
+    unit = _find_unit(session, principal, payload.unit_id)
+    duplicate = session.scalar(
+        select(Workstation).where(
+            Workstation.site_id == principal.site_id,
+            Workstation.code == payload.code,
+            Workstation.deleted_at.is_(None),
+        )
+    )
+    if duplicate is not None:
+        raise HTTPException(status_code=409, detail={"code": "WORKSTATION_CODE_EXISTS"})
+    workstation = Workstation(
+        id=_new_id(),
+        org_id=ids.ORG_ID,
+        site_id=principal.site_id,
+        unit_id=unit.id,
+        code=payload.code,
+        status=payload.status,
+        capacity=payload.capacity,
+        created_by=principal.staff_id,
+    )
+    session.add(workstation)
+    session.commit()
+    return _workstation(workstation)
 
 
 @router.patch("/workstations/{workstation_id}")

@@ -26,9 +26,9 @@ def test_roles_are_exactly_six() -> None:
     assert len(MATRIX["roles"]) == 6
 
 
-def test_endpoints_are_exactly_twelve() -> None:
+def test_endpoints_are_exactly_thirteen() -> None:
     assert set(MATRIX["endpoints"]) == set(ENDPOINT_ORDER)
-    assert len(ENDPOINT_ORDER) == 12
+    assert len(ENDPOINT_ORDER) == 13
 
 
 def test_every_role_covers_every_endpoint() -> None:
@@ -42,9 +42,9 @@ def test_every_cell_has_a_known_expect() -> None:
             assert str(cell["expect"]) in ALLOWED_EXPECT, (role, endpoint)
 
 
-def test_matrix_has_72_cells() -> None:
+def test_matrix_has_78_cells() -> None:
     total = sum(len(config["endpoints"]) for config in MATRIX["roles"].values())
-    assert total == EXPECTED_CELLS == 72
+    assert total == EXPECTED_CELLS == 78
 
 
 def test_documentation_matches_matrix() -> None:

@@ -9,10 +9,10 @@
 
 | # | 命令 | 结果 | 退出码 | 日志 |
 | --- | --- | --- | --- | --- |
-| 1 | `pytest tests/permissions -v -o addopts=` | 72 passed, 1 warning in 8.32s | 0 | `evidence/pytest-permissions.log` |
-| 2 | `pytest -v -o addopts=` | 132 passed, 1 warning in 14.88s | 0 | `evidence/pytest-full.log` |
-| 3 | `pytest tests/permissions --collect-only -q` | 72 tests collected in 0.07s | 0 | `evidence/pytest-collect-permissions.log` |
-| 4 | `pytest --collect-only -q` | 132 tests collected in 3.32s | 0 | `evidence/pytest-collect.log` |
+| 1 | `pytest tests/permissions -v -o addopts=` | 78 passed, 1 warning in 6.44s | 0 | `evidence/pytest-permissions.log` |
+| 2 | `pytest -v -o addopts=` | 141 passed, 1 warning in 11.83s | 0 | `evidence/pytest-full.log` |
+| 3 | `pytest tests/permissions --collect-only -o addopts=` | 78 tests collected in 0.10s | 0 | `evidence/pytest-collect-permissions.log` |
+| 4 | `pytest --collect-only -o addopts=` | 141 tests collected in 0.13s | 0 | `evidence/pytest-collect.log` |
 | 5 | `python -m scripts.render_matrix --check` | matrix doc is up to date | 0 | `evidence/render-matrix-check.log` |
 | 6 | `ruff check .` | All checks passed! | 0 | `evidence/ruff.log` |
 | 7 | `python -m scripts.smoke_check` | failures 0 / total 9 | 0 | `evidence/smoke-check.log` |
@@ -24,9 +24,9 @@ pytest 的 1 条 warning 为 Starlette 对 `httpx` TestClient 的弃用提示，
 
 | 验收标准 | 覆盖方式 | 证据 |
 | --- | --- | --- |
-| 1. 权限矩阵覆盖 6 个角色与全部关键接口 | `tests/permissions/matrix.yaml` 定义 6 角色 × 12 接口 = 72 格；`test_space_permissions.py` 按矩阵逐格参数化；`tests/scope/test_matrix_complete.py` 校验角色数、接口数、总格数与期望值合法性；`docs/permission-matrix.md` 由矩阵渲染并由 CI 比对 | 72 passed；132 passed；render check 通过 |
-| 2. 跨会所访问返回 404 或空结果 | `tests/scope/test_cross_site.py` 覆盖跨所租约/工位/单元的详情、更新、删除、创建，列表只返回本所，`X-Site-Id` 不符 403 `SITE_MISMATCH`；`smoke_check.py` 中 B 会所账号读取 A 会所租约返回 404 | 132 passed；smoke 9/9 |
-| 3. 全部测试在 CI 中通过 | `.github/workflows/ci.yml` 在 Python 3.11 上依次跑矩阵一致性检查、`pytest -q`、`ruff check .`；本地已用同一组命令全部通过 | 本地日志见上；CI 运行记录在仓库 Actions 页面 |
+| 1. 权限矩阵覆盖 6 个角色与全部关键接口 | `tests/permissions/matrix.yaml` 定义 6 角色 × 13 接口 = 78 格；`test_space_permissions.py` 按矩阵逐格参数化；`tests/scope/test_matrix_complete.py` 校验角色数、接口数、总格数与期望值合法性；`docs/permission-matrix.md` 由矩阵渲染并由 CI 比对 | 78 passed；141 passed；render check 通过 |
+| 2. 跨会所访问返回 404 或空结果 | `tests/scope/test_cross_site.py` 覆盖跨所租约/工位/单元的详情、更新、删除、创建（含用外所单元新建工位 404），列表只返回本所，`X-Site-Id` 不符 403 `SITE_MISMATCH`；`smoke_check.py` 中 B 会所账号读取 A 会所租约返回 404 | 141 passed；smoke 9/9 |
+| 3. 全部测试在 CI 中通过 | `.github/workflows/ci.yml` 在 Python 3.11 上依次跑矩阵一致性检查、`pytest -q`、`ruff check .`；本地已用同一组命令全部通过 | 本地日志见上；CI run 48789059305 结论 success（Actions 页面） |
 
 ## 三、口径说明
 

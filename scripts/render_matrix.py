@@ -29,6 +29,7 @@ ENDPOINT_ORDER = [
     "GET /api/space/workstations",
     "GET /api/space/workstations/{id}",
     "PATCH /api/space/workstations/{id}",
+    "POST /api/space/workstations",
     "GET /api/space/leases",
     "GET /api/space/leases/{id}",
     "POST /api/space/leases",
@@ -157,7 +158,7 @@ def render_matrix(data: dict) -> str:
         + "。",
         "- `tests/permissions/test_space_permissions.py` 按本矩阵逐格参数化，每格一条用例；",
         "  矩阵缺格、多格或期望值非法由 `tests/scope/test_matrix_complete.py` 直接判失败。",
-        "- 本地复跑：`pytest -q tests/permissions` 应为 72 passed，",
+        "- 本地复跑：`pytest -q tests/permissions` 应为 78 passed，",
         "  `python scripts/render_matrix.py --check` 应通过。",
         "",
     ]

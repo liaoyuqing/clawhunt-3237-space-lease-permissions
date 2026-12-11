@@ -11,7 +11,7 @@
 ## 目录结构
 
     spacelease/            应用代码（认证桩、权限、模型、种子数据、API）
-    tests/permissions/     6 角色 × 12 接口的参数化权限测试与 matrix.yaml
+    tests/permissions/     6 角色 × 13 接口的参数化权限测试与 matrix.yaml
     tests/scope/           跨会所、行级数据范围、写权限、会员端、认证桩测试
     scripts/render_matrix.py  由 matrix.yaml 生成 docs/permission-matrix.md
     docs/permission-matrix.md 权限矩阵文档（生成物，CI 校验不漂移）
@@ -33,8 +33,8 @@
 
 跑测试：
 
-    pytest                  # 全量：132 passed
-    pytest tests/permissions -q   # 只看 6×12 权限矩阵：72 passed
+    pytest                  # 全量：141 passed
+    pytest tests/permissions -q   # 只看 6×13 权限矩阵：78 passed
 
 冒烟检查（对内存实例发 9 个代表性请求，打印 JSON 并返回退出码）：
 
@@ -88,9 +88,9 @@ WS5 空闲可用于新建租约。
 
 ## 测试统计
 
-- 全量：132 个用例，其中权限矩阵 6 角色 × 12 接口 = 72 个参数化用例
-- 范围与边界：另 60 个用例覆盖跨会所、行级数据范围、写权限与校验、会员端、认证桩、矩阵完整性
-- 本地实测：`pytest` 132 passed、`pytest tests/permissions` 72 passed、`ruff check .` 通过、
+- 全量：141 个用例，其中权限矩阵 6 角色 × 13 接口 = 78 个参数化用例
+- 范围与边界：另 63 个用例覆盖跨会所、行级数据范围、写权限与校验、会员端、认证桩、矩阵完整性
+- 本地实测：`pytest` 141 passed、`pytest tests/permissions` 78 passed、`ruff check .` 通过、
   `python -m scripts.render_matrix --check` 通过；原始日志在 `evidence/`，汇总见
   [docs/checks/README.md](docs/checks/README.md)
 

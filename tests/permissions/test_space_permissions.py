@@ -80,6 +80,9 @@ def _call(client, headers, role: str, endpoint: str):
     if endpoint == "PATCH /api/space/workstations/{id}":
         path = "/api/space/workstations/" + probe["workstation_id"]
         return client.patch(path, headers=headers, json={"status": "reserved"})
+    if endpoint == "POST /api/space/workstations":
+        body = {"unit_id": probe["unit_id"], "code": "WS-DEMO-NEW", "capacity": 2}
+        return client.post("/api/space/workstations", headers=headers, json=body)
     if endpoint == "GET /api/space/leases":
         return client.get("/api/space/leases", headers=headers)
     if endpoint == "GET /api/space/leases/{id}":

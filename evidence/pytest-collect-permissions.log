@@ -1,75 +1,92 @@
-tests/permissions/test_space_permissions.py::test_matrix_cell[ops_manager|GET /api/space/workstations]
-tests/permissions/test_space_permissions.py::test_matrix_cell[ops_manager|GET /api/space/workstations/{id}]
-tests/permissions/test_space_permissions.py::test_matrix_cell[ops_manager|PATCH /api/space/workstations/{id}]
-tests/permissions/test_space_permissions.py::test_matrix_cell[ops_manager|GET /api/space/leases]
-tests/permissions/test_space_permissions.py::test_matrix_cell[ops_manager|GET /api/space/leases/{id}]
-tests/permissions/test_space_permissions.py::test_matrix_cell[ops_manager|POST /api/space/leases]
-tests/permissions/test_space_permissions.py::test_matrix_cell[ops_manager|PATCH /api/space/leases/{id}]
-tests/permissions/test_space_permissions.py::test_matrix_cell[ops_manager|DELETE /api/space/leases/{id}]
-tests/permissions/test_space_permissions.py::test_matrix_cell[ops_manager|GET /api/space/occupancy]
-tests/permissions/test_space_permissions.py::test_matrix_cell[ops_manager|GET /api/space/units]
-tests/permissions/test_space_permissions.py::test_matrix_cell[ops_manager|PATCH /api/space/units/{id}]
-tests/permissions/test_space_permissions.py::test_matrix_cell[ops_manager|GET /api/space/leases/{id}/history]
-tests/permissions/test_space_permissions.py::test_matrix_cell[invest_manager|GET /api/space/workstations]
-tests/permissions/test_space_permissions.py::test_matrix_cell[invest_manager|GET /api/space/workstations/{id}]
-tests/permissions/test_space_permissions.py::test_matrix_cell[invest_manager|PATCH /api/space/workstations/{id}]
-tests/permissions/test_space_permissions.py::test_matrix_cell[invest_manager|GET /api/space/leases]
-tests/permissions/test_space_permissions.py::test_matrix_cell[invest_manager|GET /api/space/leases/{id}]
-tests/permissions/test_space_permissions.py::test_matrix_cell[invest_manager|POST /api/space/leases]
-tests/permissions/test_space_permissions.py::test_matrix_cell[invest_manager|PATCH /api/space/leases/{id}]
-tests/permissions/test_space_permissions.py::test_matrix_cell[invest_manager|DELETE /api/space/leases/{id}]
-tests/permissions/test_space_permissions.py::test_matrix_cell[invest_manager|GET /api/space/occupancy]
-tests/permissions/test_space_permissions.py::test_matrix_cell[invest_manager|GET /api/space/units]
-tests/permissions/test_space_permissions.py::test_matrix_cell[invest_manager|PATCH /api/space/units/{id}]
-tests/permissions/test_space_permissions.py::test_matrix_cell[invest_manager|GET /api/space/leases/{id}/history]
-tests/permissions/test_space_permissions.py::test_matrix_cell[invest_consultant|GET /api/space/workstations]
-tests/permissions/test_space_permissions.py::test_matrix_cell[invest_consultant|GET /api/space/workstations/{id}]
-tests/permissions/test_space_permissions.py::test_matrix_cell[invest_consultant|PATCH /api/space/workstations/{id}]
-tests/permissions/test_space_permissions.py::test_matrix_cell[invest_consultant|GET /api/space/leases]
-tests/permissions/test_space_permissions.py::test_matrix_cell[invest_consultant|GET /api/space/leases/{id}]
-tests/permissions/test_space_permissions.py::test_matrix_cell[invest_consultant|POST /api/space/leases]
-tests/permissions/test_space_permissions.py::test_matrix_cell[invest_consultant|PATCH /api/space/leases/{id}]
-tests/permissions/test_space_permissions.py::test_matrix_cell[invest_consultant|DELETE /api/space/leases/{id}]
-tests/permissions/test_space_permissions.py::test_matrix_cell[invest_consultant|GET /api/space/occupancy]
-tests/permissions/test_space_permissions.py::test_matrix_cell[invest_consultant|GET /api/space/units]
-tests/permissions/test_space_permissions.py::test_matrix_cell[invest_consultant|PATCH /api/space/units/{id}]
-tests/permissions/test_space_permissions.py::test_matrix_cell[invest_consultant|GET /api/space/leases/{id}/history]
-tests/permissions/test_space_permissions.py::test_matrix_cell[member_manager|GET /api/space/workstations]
-tests/permissions/test_space_permissions.py::test_matrix_cell[member_manager|GET /api/space/workstations/{id}]
-tests/permissions/test_space_permissions.py::test_matrix_cell[member_manager|PATCH /api/space/workstations/{id}]
-tests/permissions/test_space_permissions.py::test_matrix_cell[member_manager|GET /api/space/leases]
-tests/permissions/test_space_permissions.py::test_matrix_cell[member_manager|GET /api/space/leases/{id}]
-tests/permissions/test_space_permissions.py::test_matrix_cell[member_manager|POST /api/space/leases]
-tests/permissions/test_space_permissions.py::test_matrix_cell[member_manager|PATCH /api/space/leases/{id}]
-tests/permissions/test_space_permissions.py::test_matrix_cell[member_manager|DELETE /api/space/leases/{id}]
-tests/permissions/test_space_permissions.py::test_matrix_cell[member_manager|GET /api/space/occupancy]
-tests/permissions/test_space_permissions.py::test_matrix_cell[member_manager|GET /api/space/units]
-tests/permissions/test_space_permissions.py::test_matrix_cell[member_manager|PATCH /api/space/units/{id}]
-tests/permissions/test_space_permissions.py::test_matrix_cell[member_manager|GET /api/space/leases/{id}/history]
-tests/permissions/test_space_permissions.py::test_matrix_cell[receptionist|GET /api/space/workstations]
-tests/permissions/test_space_permissions.py::test_matrix_cell[receptionist|GET /api/space/workstations/{id}]
-tests/permissions/test_space_permissions.py::test_matrix_cell[receptionist|PATCH /api/space/workstations/{id}]
-tests/permissions/test_space_permissions.py::test_matrix_cell[receptionist|GET /api/space/leases]
-tests/permissions/test_space_permissions.py::test_matrix_cell[receptionist|GET /api/space/leases/{id}]
-tests/permissions/test_space_permissions.py::test_matrix_cell[receptionist|POST /api/space/leases]
-tests/permissions/test_space_permissions.py::test_matrix_cell[receptionist|PATCH /api/space/leases/{id}]
-tests/permissions/test_space_permissions.py::test_matrix_cell[receptionist|DELETE /api/space/leases/{id}]
-tests/permissions/test_space_permissions.py::test_matrix_cell[receptionist|GET /api/space/occupancy]
-tests/permissions/test_space_permissions.py::test_matrix_cell[receptionist|GET /api/space/units]
-tests/permissions/test_space_permissions.py::test_matrix_cell[receptionist|PATCH /api/space/units/{id}]
-tests/permissions/test_space_permissions.py::test_matrix_cell[receptionist|GET /api/space/leases/{id}/history]
-tests/permissions/test_space_permissions.py::test_matrix_cell[member_app|GET /api/space/workstations]
-tests/permissions/test_space_permissions.py::test_matrix_cell[member_app|GET /api/space/workstations/{id}]
-tests/permissions/test_space_permissions.py::test_matrix_cell[member_app|PATCH /api/space/workstations/{id}]
-tests/permissions/test_space_permissions.py::test_matrix_cell[member_app|GET /api/space/leases]
-tests/permissions/test_space_permissions.py::test_matrix_cell[member_app|GET /api/space/leases/{id}]
-tests/permissions/test_space_permissions.py::test_matrix_cell[member_app|POST /api/space/leases]
-tests/permissions/test_space_permissions.py::test_matrix_cell[member_app|PATCH /api/space/leases/{id}]
-tests/permissions/test_space_permissions.py::test_matrix_cell[member_app|DELETE /api/space/leases/{id}]
-tests/permissions/test_space_permissions.py::test_matrix_cell[member_app|GET /api/space/occupancy]
-tests/permissions/test_space_permissions.py::test_matrix_cell[member_app|GET /api/space/units]
-tests/permissions/test_space_permissions.py::test_matrix_cell[member_app|PATCH /api/space/units/{id}]
-tests/permissions/test_space_permissions.py::test_matrix_cell[member_app|GET /api/space/leases/{id}/history]
+============================= test session starts =============================
+platform win32 -- Python 3.11.16, pytest-8.4.2, pluggy-1.7.0
+rootdir: E:\AI接单\Clawhunt-2\delivery\work\3237\app
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collected 78 items
+
+<Dir app>
+  <Dir tests>
+    <Package permissions>
+      <Module test_space_permissions.py>
+        <Function test_matrix_cell[ops_manager|GET /api/space/workstations]>
+        <Function test_matrix_cell[ops_manager|GET /api/space/workstations/{id}]>
+        <Function test_matrix_cell[ops_manager|PATCH /api/space/workstations/{id}]>
+        <Function test_matrix_cell[ops_manager|POST /api/space/workstations]>
+        <Function test_matrix_cell[ops_manager|GET /api/space/leases]>
+        <Function test_matrix_cell[ops_manager|GET /api/space/leases/{id}]>
+        <Function test_matrix_cell[ops_manager|POST /api/space/leases]>
+        <Function test_matrix_cell[ops_manager|PATCH /api/space/leases/{id}]>
+        <Function test_matrix_cell[ops_manager|DELETE /api/space/leases/{id}]>
+        <Function test_matrix_cell[ops_manager|GET /api/space/occupancy]>
+        <Function test_matrix_cell[ops_manager|GET /api/space/units]>
+        <Function test_matrix_cell[ops_manager|PATCH /api/space/units/{id}]>
+        <Function test_matrix_cell[ops_manager|GET /api/space/leases/{id}/history]>
+        <Function test_matrix_cell[invest_manager|GET /api/space/workstations]>
+        <Function test_matrix_cell[invest_manager|GET /api/space/workstations/{id}]>
+        <Function test_matrix_cell[invest_manager|PATCH /api/space/workstations/{id}]>
+        <Function test_matrix_cell[invest_manager|POST /api/space/workstations]>
+        <Function test_matrix_cell[invest_manager|GET /api/space/leases]>
+        <Function test_matrix_cell[invest_manager|GET /api/space/leases/{id}]>
+        <Function test_matrix_cell[invest_manager|POST /api/space/leases]>
+        <Function test_matrix_cell[invest_manager|PATCH /api/space/leases/{id}]>
+        <Function test_matrix_cell[invest_manager|DELETE /api/space/leases/{id}]>
+        <Function test_matrix_cell[invest_manager|GET /api/space/occupancy]>
+        <Function test_matrix_cell[invest_manager|GET /api/space/units]>
+        <Function test_matrix_cell[invest_manager|PATCH /api/space/units/{id}]>
+        <Function test_matrix_cell[invest_manager|GET /api/space/leases/{id}/history]>
+        <Function test_matrix_cell[invest_consultant|GET /api/space/workstations]>
+        <Function test_matrix_cell[invest_consultant|GET /api/space/workstations/{id}]>
+        <Function test_matrix_cell[invest_consultant|PATCH /api/space/workstations/{id}]>
+        <Function test_matrix_cell[invest_consultant|POST /api/space/workstations]>
+        <Function test_matrix_cell[invest_consultant|GET /api/space/leases]>
+        <Function test_matrix_cell[invest_consultant|GET /api/space/leases/{id}]>
+        <Function test_matrix_cell[invest_consultant|POST /api/space/leases]>
+        <Function test_matrix_cell[invest_consultant|PATCH /api/space/leases/{id}]>
+        <Function test_matrix_cell[invest_consultant|DELETE /api/space/leases/{id}]>
+        <Function test_matrix_cell[invest_consultant|GET /api/space/occupancy]>
+        <Function test_matrix_cell[invest_consultant|GET /api/space/units]>
+        <Function test_matrix_cell[invest_consultant|PATCH /api/space/units/{id}]>
+        <Function test_matrix_cell[invest_consultant|GET /api/space/leases/{id}/history]>
+        <Function test_matrix_cell[member_manager|GET /api/space/workstations]>
+        <Function test_matrix_cell[member_manager|GET /api/space/workstations/{id}]>
+        <Function test_matrix_cell[member_manager|PATCH /api/space/workstations/{id}]>
+        <Function test_matrix_cell[member_manager|POST /api/space/workstations]>
+        <Function test_matrix_cell[member_manager|GET /api/space/leases]>
+        <Function test_matrix_cell[member_manager|GET /api/space/leases/{id}]>
+        <Function test_matrix_cell[member_manager|POST /api/space/leases]>
+        <Function test_matrix_cell[member_manager|PATCH /api/space/leases/{id}]>
+        <Function test_matrix_cell[member_manager|DELETE /api/space/leases/{id}]>
+        <Function test_matrix_cell[member_manager|GET /api/space/occupancy]>
+        <Function test_matrix_cell[member_manager|GET /api/space/units]>
+        <Function test_matrix_cell[member_manager|PATCH /api/space/units/{id}]>
+        <Function test_matrix_cell[member_manager|GET /api/space/leases/{id}/history]>
+        <Function test_matrix_cell[receptionist|GET /api/space/workstations]>
+        <Function test_matrix_cell[receptionist|GET /api/space/workstations/{id}]>
+        <Function test_matrix_cell[receptionist|PATCH /api/space/workstations/{id}]>
+        <Function test_matrix_cell[receptionist|POST /api/space/workstations]>
+        <Function test_matrix_cell[receptionist|GET /api/space/leases]>
+        <Function test_matrix_cell[receptionist|GET /api/space/leases/{id}]>
+        <Function test_matrix_cell[receptionist|POST /api/space/leases]>
+        <Function test_matrix_cell[receptionist|PATCH /api/space/leases/{id}]>
+        <Function test_matrix_cell[receptionist|DELETE /api/space/leases/{id}]>
+        <Function test_matrix_cell[receptionist|GET /api/space/occupancy]>
+        <Function test_matrix_cell[receptionist|GET /api/space/units]>
+        <Function test_matrix_cell[receptionist|PATCH /api/space/units/{id}]>
+        <Function test_matrix_cell[receptionist|GET /api/space/leases/{id}/history]>
+        <Function test_matrix_cell[member_app|GET /api/space/workstations]>
+        <Function test_matrix_cell[member_app|GET /api/space/workstations/{id}]>
+        <Function test_matrix_cell[member_app|PATCH /api/space/workstations/{id}]>
+        <Function test_matrix_cell[member_app|POST /api/space/workstations]>
+        <Function test_matrix_cell[member_app|GET /api/space/leases]>
+        <Function test_matrix_cell[member_app|GET /api/space/leases/{id}]>
+        <Function test_matrix_cell[member_app|POST /api/space/leases]>
+        <Function test_matrix_cell[member_app|PATCH /api/space/leases/{id}]>
+        <Function test_matrix_cell[member_app|DELETE /api/space/leases/{id}]>
+        <Function test_matrix_cell[member_app|GET /api/space/occupancy]>
+        <Function test_matrix_cell[member_app|GET /api/space/units]>
+        <Function test_matrix_cell[member_app|PATCH /api/space/units/{id}]>
+        <Function test_matrix_cell[member_app|GET /api/space/leases/{id}/history]>
 
 ============================== warnings summary ===============================
 .venv\Lib\site-packages\fastapi\testclient.py:1
@@ -77,4 +94,4 @@ tests/permissions/test_space_permissions.py::test_matrix_cell[member_app|GET /ap
     from starlette.testclient import TestClient as TestClient  # noqa
 
 -- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
-72 tests collected in 0.07s
+========================= 78 tests collected in 0.10s =========================

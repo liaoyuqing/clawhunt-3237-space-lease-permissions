@@ -45,6 +45,30 @@ def test_cross_site_unit_update_is_404(client, auth) -> None:
     assert response.status_code == 404
 
 
+def test_cross_site_workstation_create_uses_foreign_unit(client, auth) -> None:
+    response = client.post(
+        "/api/space/workstations",
+        headers=auth(TOKEN_A),
+        json={"unit_id": ids.UNIT_B1, "code": "WS-DEMO-SITE-B", "capacity": 1},
+    )
+    assert response.status_code == 404
+    assert response.json() == {"detail": {"code": "NOT_FOUND"}}
+
+
+def test_workstation_create_is_scoped_to_own_site(client, auth) -> None:
+    response = client.post(
+        "/api/space/workstations",
+        headers=auth(TOKEN_A),
+        json={"unit_id": ids.UNIT_A1, "code": "WS-DEMO-SITE-A", "capacity": 2},
+    )
+    assert response.status_code == 200
+    body = response.json()
+    assert body["site_id"] == ids.SITE_A
+    assert body["unit_id"] == ids.UNIT_A1
+    listed = client.get("/api/space/workstations", headers=auth(TOKEN_A)).json()
+    assert body["id"] in {item["id"] for item in listed["items"]}
+
+
 def test_existing_and_missing_ids_are_indistinguishable(client, auth) -> None:
     headers = auth(TOKEN_A)
     existing = client.get(f"/api/space/leases/{ids.LEASE_B1}", headers=headers)

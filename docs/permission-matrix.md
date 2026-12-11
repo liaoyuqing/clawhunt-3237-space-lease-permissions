@@ -20,14 +20,14 @@
 
 单元格为 `matrix.yaml` 中该角色访问该接口的期望结果；每格对应一条测试用例。
 
-| 角色 | 房态列表 | 房态详情 | 房态更新 | 租约列表 | 租约详情 | 新建租约 | 变更租约 | 软删除租约 | 占用统计 | 单元列表 | 单元更新 | 租约历史 |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 运营主管（`ops_manager`） | 允许 | 允许 | 允许 | 允许 | 允许 | 允许 | 允许 | 允许 | 允许 | 允许 | 允许 | 允许（空） |
-| 招商负责人（`invest_manager`） | 允许 | 允许 | 允许 | 允许 | 允许 | 允许 | 允许 | 允许 | 允许 | 允许 | 允许 | 允许（空） |
-| 招商顾问（`invest_consultant`） | 允许 | 允许 | 拒绝 | 允许 | 允许 | 拒绝 | 拒绝 | 拒绝 | 允许 | 允许 | 拒绝 | 允许（空） |
-| 会员经理（`member_manager`） | 拒绝 | 拒绝 | 拒绝 | 允许 | 允许 | 拒绝 | 拒绝 | 拒绝 | 拒绝 | 拒绝 | 拒绝 | 允许（空） |
-| 前台（`receptionist`） | 允许 | 允许 | 拒绝 | 拒绝 | 拒绝 | 拒绝 | 拒绝 | 拒绝 | 允许 | 允许 | 拒绝 | 拒绝 |
-| 会员端（`member_app`） | 拒绝 | 拒绝 | 拒绝 | 拒绝 | 拒绝 | 拒绝 | 拒绝 | 拒绝 | 拒绝 | 拒绝 | 拒绝 | 拒绝 |
+| 角色 | 房态列表 | 房态详情 | 房态更新 | 房态新建 | 租约列表 | 租约详情 | 新建租约 | 变更租约 | 软删除租约 | 占用统计 | 单元列表 | 单元更新 | 租约历史 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 运营主管（`ops_manager`） | 允许 | 允许 | 允许 | 允许 | 允许 | 允许 | 允许 | 允许 | 允许 | 允许 | 允许 | 允许 | 允许（空） |
+| 招商负责人（`invest_manager`） | 允许 | 允许 | 允许 | 允许 | 允许 | 允许 | 允许 | 允许 | 允许 | 允许 | 允许 | 允许 | 允许（空） |
+| 招商顾问（`invest_consultant`） | 允许 | 允许 | 拒绝 | 拒绝 | 允许 | 允许 | 拒绝 | 拒绝 | 拒绝 | 允许 | 允许 | 拒绝 | 允许（空） |
+| 会员经理（`member_manager`） | 拒绝 | 拒绝 | 拒绝 | 拒绝 | 允许 | 允许 | 拒绝 | 拒绝 | 拒绝 | 拒绝 | 拒绝 | 拒绝 | 允许（空） |
+| 前台（`receptionist`） | 允许 | 允许 | 拒绝 | 拒绝 | 拒绝 | 拒绝 | 拒绝 | 拒绝 | 拒绝 | 允许 | 允许 | 拒绝 | 拒绝 |
+| 会员端（`member_app`） | 拒绝 | 拒绝 | 拒绝 | 拒绝 | 拒绝 | 拒绝 | 拒绝 | 拒绝 | 拒绝 | 拒绝 | 拒绝 | 拒绝 | 拒绝 |
 
 列接口的完整方法与路径见第四节。
 
@@ -49,15 +49,16 @@
 | 1 | `GET /api/space/workstations` | 列出本会所工位房态 | 仅本会所 |
 | 2 | `GET /api/space/workstations/{id}` | 按 id 读取工位房态 | 仅本会所；跨所 404 |
 | 3 | `PATCH /api/space/workstations/{id}` | 更新工位状态与容量 | 仅本会所；跨所 404 |
-| 4 | `GET /api/space/leases` | 列出当前角色可见的租约 | 按角色行级过滤 |
-| 5 | `GET /api/space/leases/{id}` | 按 id 读取租约 | 按角色行级过滤；跨所 404 |
-| 6 | `POST /api/space/leases` | 为客户与工位创建租约 | 仅本会所客户与工位 |
-| 7 | `PATCH /api/space/leases/{id}` | 修改状态、租金或结束日期 | 仅本会所；跨所 404 |
-| 8 | `DELETE /api/space/leases/{id}` | soft delete 租约并记历史 | 仅本会所；跨所 404 |
-| 9 | `GET /api/space/occupancy` | 按房态状态聚合数量 | 仅本会所 |
-| 10 | `GET /api/space/units` | 列出本会所空间单元 | 仅本会所 |
-| 11 | `PATCH /api/space/units/{id}` | 更新单元名称与状态 | 仅本会所；跨所 404 |
-| 12 | `GET /api/space/leases/{id}/history` | 读取租约变更历史 | 随租约可见性 |
+| 4 | `POST /api/space/workstations` | 在本会所单元下新建工位 | 仅本会所；跨所单元 404 |
+| 5 | `GET /api/space/leases` | 列出当前角色可见的租约 | 按角色行级过滤 |
+| 6 | `GET /api/space/leases/{id}` | 按 id 读取租约 | 按角色行级过滤；跨所 404 |
+| 7 | `POST /api/space/leases` | 为客户与工位创建租约 | 仅本会所客户与工位 |
+| 8 | `PATCH /api/space/leases/{id}` | 修改状态、租金或结束日期 | 仅本会所；跨所 404 |
+| 9 | `DELETE /api/space/leases/{id}` | soft delete 租约并记历史 | 仅本会所；跨所 404 |
+| 10 | `GET /api/space/occupancy` | 按房态状态聚合数量 | 仅本会所 |
+| 11 | `GET /api/space/units` | 列出本会所空间单元 | 仅本会所 |
+| 12 | `PATCH /api/space/units/{id}` | 更新单元名称与状态 | 仅本会所；跨所 404 |
+| 13 | `GET /api/space/leases/{id}/history` | 读取租约变更历史 | 随租约可见性 |
 
 ## 五、关键边界
 
@@ -72,9 +73,9 @@
 
 ## 六、矩阵与测试的绑定
 
-- 角色数：6；接口数：12；单元格数：72。
+- 角色数：6；接口数：13；单元格数：78。
 - `tests/permissions/test_space_permissions.py` 按本矩阵逐格参数化，每格一条用例；
   矩阵缺格、多格或期望值非法由 `tests/scope/test_matrix_complete.py` 直接判失败。
-- 本地复跑：`pytest -q tests/permissions` 应为 72 passed，
+- 本地复跑：`pytest -q tests/permissions` 应为 78 passed，
   `python scripts/render_matrix.py --check` 应通过。
 
