@@ -25,6 +25,7 @@ def seed_demo_data(session: Session) -> None:
             Site(id=ids.SITE_B, org_id=org, name="临江会所（演示）", code="DEMO-B"),
         ]
     )
+    session.flush()  # PostgreSQL enforces FKs: parents must exist before children
 
     session.add_all(
         [
@@ -100,6 +101,7 @@ def seed_demo_data(session: Session) -> None:
             ),
         ]
     )
+    session.flush()  # PostgreSQL enforces FKs: parents must exist before children
 
     session.add_all(
         [
@@ -132,6 +134,7 @@ def seed_demo_data(session: Session) -> None:
             ),
         ]
     )
+    session.flush()  # PostgreSQL enforces FKs: parents must exist before children
 
     session.add_all(
         [
@@ -191,6 +194,7 @@ def seed_demo_data(session: Session) -> None:
             ),
         ]
     )
+    session.flush()  # PostgreSQL enforces FKs: parents must exist before children
 
     session.add_all(
         [
@@ -228,6 +232,7 @@ def seed_demo_data(session: Session) -> None:
             ),
         ]
     )
+    session.flush()  # PostgreSQL enforces FKs: parents must exist before children
 
     session.add_all(
         [
@@ -281,6 +286,7 @@ def seed_demo_data(session: Session) -> None:
             ),
         ]
     )
+    session.flush()  # PostgreSQL enforces FKs: parents must exist before children
 
     session.add_all(
         [
@@ -319,6 +325,7 @@ def seed_demo_data(session: Session) -> None:
             ),
         ]
     )
+    session.flush()  # PostgreSQL enforces FKs: parents must exist before children
 
 
 def stable_history_id(name: str) -> str:

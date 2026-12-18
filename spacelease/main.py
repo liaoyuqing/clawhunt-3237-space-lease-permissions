@@ -30,6 +30,3 @@ def create_app(session_factory: sessionmaker[Session] | None = None) -> FastAPI:
         return {"status": "ok"}
 
     return app
-
-
-app = create_app()

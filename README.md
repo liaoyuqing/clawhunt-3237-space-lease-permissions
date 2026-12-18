@@ -3,7 +3,7 @@
 一个可独立运行的最小 FastAPI 服务，用**接口桩**替代 S2-IAM / 空间中心等外部依赖，演示「会员空间平台」中
 空间（工位/单元）与租约模块的角色权限和数据范围，并用参数化测试把权限矩阵逐格钉死。
 
-- 运行时：Python 3.11、FastAPI、SQLAlchemy 2.0（默认 SQLite 内存库）
+- 运行时：Python 3.11、FastAPI、SQLAlchemy 2.0 + psycopg 3（PostgreSQL 16，见订单技术约定）
 - 测试：pytest + PyYAML；权限矩阵即测试数据
 - 代码质量：ruff
 - CI：GitHub Actions 跑 pytest、矩阵文档一致性检查与 ruff
@@ -19,9 +19,16 @@
 
 ## 快速开始
 
-要求 Python 3.11（已在 3.11.16 上实测）。
+要求 Python 3.11（已在 3.11.11 与 3.11.16 上实测）与 PostgreSQL 16（订单统一技术约定）。
 
-本服务只使用进程内 SQLite 内存库，不需要外部数据库、缓存、消息队列或其他服务，也不需要网络连接（除首次安装依赖外）。
+数据库地址只从环境变量 `SPACELEASE_DATABASE_URL` 读取，默认
+`postgresql+psycopg://postgres:postgres@localhost:5432/spacelease`。测试会在该库上重建表结构
+（先 `drop_all` 再 `create_all`），请不要指向含有真实数据的库。演示与冒烟都可用同一变量覆盖。
+
+准备一个 PostgreSQL 16 实例与空库（示例）：
+
+    createdb -U postgres spacelease
+    # 如默认口令不是 postgres：改为已有账号，并用 SPACELEASE_DATABASE_URL 指定自己的连接串
 
     python -m venv .venv
     .venv/Scripts/activate        # Windows；Linux/macOS 用 source .venv/bin/activate
@@ -29,14 +36,19 @@
 
 启动服务：
 
-    uvicorn spacelease.main:app --host 0.0.0.0 --port 8000
+    uvicorn spacelease.main:create_app --factory --host 0.0.0.0 --port 8000
 
 健康检查：`GET /health` 返回 `{"status":"ok"}`，无需令牌。
 
-跑测试：
+跑测试（全部在 PostgreSQL 16 上执行）：
 
+    $env:SPACELEASE_DATABASE_URL = "postgresql+psycopg://postgres:postgres@localhost:5432/spacelease"
     pytest                  # 全量：141 passed
     pytest tests/permissions -q   # 只看 6×13 权限矩阵：78 passed
+
+只想在本机快速冒烟、不接 PostgreSQL 时，可显式指定内存 SQLite（非验收口径）：
+
+    $env:SPACELEASE_DATABASE_URL = "sqlite+pysqlite://"
 
 冒烟检查（对内存实例发 9 个代表性请求，打印 JSON 并返回退出码）：
 
@@ -98,10 +110,11 @@ WS5 空闲可用于新建租约。
 
 ## CI
 
-`.github/workflows/ci.yml` 在 push / pull_request 时用 Python 3.11 安装依赖，依次执行：
+`.github/workflows/ci.yml` 在 push / pull_request 时用 Python 3.11 安装依赖，并起一个
+`postgres:16` service（`SPACELEASE_DATABASE_URL` 指向它），依次执行：
 
 1. `python -m scripts.render_matrix --check`
-2. `pytest -q`
+2. `pytest -q`（在 PostgreSQL 16 上跑全部 141 条）
 3. `ruff check .`
 
 ## 说明
